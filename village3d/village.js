@@ -40,6 +40,13 @@ building(A.riverside(),19,-16,-Math.PI/2,36,11);door('SPAR Riverside','spar',13.
 let cc=put(A.curvedCorner(),28,25,-Math.PI/2);solid(28,25,16,16);solid(32,36,13,18);door('Curved corner café','cafe',19.7,25,-Math.PI/2);plaza(13.4,25,12.5,20);
 put(A.monument(),-9.2,10,Math.PI/2,.08);solid(-9.2,10,1.5,4);plaza(-12,10,9,10);
 for(let z of [14,34]){planter(9.4,z);bollard(7.5,z);bollard(-7.5,z)}
+// Independently modeled street furniture, including a glass shelter and public seating.
+const benchMat=mat(0x76513b,.65),cabinetMat=mat(0x4a5947,.72),shelterGlass=new T.MeshPhysicalMaterial({color:0xb8d3d5,roughness:.16,metalness:.1,transparent:true,opacity:.27,depthWrite:false,side:T.DoubleSide});
+function bench(x,z,rot=0){let a=G('Public bench');for(let i=0;i<5;i++){box(a,1.85,.055,.075,0,.49,-.18+i*.095,benchMat);box(a,1.85,.075,.05,0,.74+i*.087,.235,benchMat)}for(let u of [-.72,.72]){box(a,.085,.48,.12,u,.24,0,metal);box(a,.075,.62,.08,u,.78,.23,metal)}put(a,x,z,rot);solid(x,z,rot? .65:1.9,rot?1.9:.65)}
+function shelter(x,z,rot){let a=G('Glass bus shelter');for(let u of [-1.7,1.7])for(let v of [-.62,.62])box(a,.095,2.52,.095,u,1.26,v,metal);box(a,3.55,.13,1.55,0,2.55,0,metal);box(a,3.3,1.95,.055,0,1.38,.62,shelterGlass);for(let u of [-1.7,1.7])box(a,.055,1.95,1.2,u,1.38,0,shelterGlass);box(a,2.65,.095,.43,0,.52,.33,benchMat);for(let u of [-.95,.95])box(a,.08,.51,.08,u,.255,.33,metal);cyl(a,.045,.055,2.8,2.35,1.4,0,metal);let stop=cyl(a,.22,.22,.055,2.35,2.65,0,yellow,24);stop.rotation.x=Math.PI/2;label(a,.42,.7,2.35,1.72,.06,'BUS','#e3c757','#1d3028');put(a,x,z,rot);solid(x,z,1.4,3.5)}
+shelter(6.6,-53,-Math.PI/2);bench(-10.2,12,Math.PI/2);bench(10.2,34,Math.PI/2);
+for(let z of [-48,-28,-8,15,34,56]){box(g,.62,.85,.58,-6.8,.425,z,cabinetMat);box(g,.65,.1,.61,-6.8,.9,z,M.black);solid(-6.8,z,.65,.61);for(let s of [-1,1]){box(g,.36,.025,.62,s*4.74,.092,z,M.black);for(let i=0;i<6;i++)box(g,.025,.028,.54,s*4.74-.14+i*.055,.105,z,metal)}}
+for(let z of [-29,32]){let a=G('Village direction sign');cyl(a,.055,.07,2.65,0,1.325,0,metal);label(a,1.8,.4,0,2.35,0,'MULHUDDART','#f1f0df','#23362c');put(a,-6.7,z,Math.PI/2)}
 // Side blocks: residential fronts, front gardens, boundary walls, back lanes and car parks.
 for(let s of [-1,1]){for(let x of [19,31,43,55]){for(let z of [-53,57]){house(s*x,z,z<0?0:Math.PI);wall(s*x,z+(z<0?6:-6),6.4,.24)}if(x>32){house(s*x,-23,Math.PI);house(s*x,15,Math.PI);house(s*x,30,0)}}
 for(let z of [-22,-10,14,27]){house(s*59,z,s===1?-Math.PI/2:Math.PI/2);wall(s*64,z,.24,7)}
